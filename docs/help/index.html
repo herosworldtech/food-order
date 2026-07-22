@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help & Support — ChopNow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:{green:'#22C55E','green-dark':'#16A34A',yellow:'#FBBF24','yellow-dark':'#D97706'}},fontFamily:{sans:['Inter','system-ui','sans-serif']}}}}</script>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="min-h-screen bg-[#F8F9FA]">
+  <div class="flex min-h-screen page-enter">
+    <div id="sidebar-container"></div>
+    <main class="flex-1 min-w-0 pb-24 lg:pb-8">
+      <header class="px-4 sm:px-6 lg:px-8 pt-6 pb-4">
+        <h1 class="text-2xl font-bold text-gray-900">Help & Support</h1>
+        <p class="text-sm text-gray-500 mt-1">We're here to help you enjoy every meal</p>
+      </header>
+
+      <div class="px-4 sm:px-6 lg:px-8 max-w-2xl space-y-6">
+        <!-- Contact cards -->
+        <div class="grid sm:grid-cols-2 gap-4">
+          <a href="tel:+234800CHOPNOW" class="bg-white rounded-2xl p-5 shadow-sm card-hover flex items-center gap-4">
+            <div class="w-12 h-12 bg-brand-green/10 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-900">Call Us</p>
+              <p class="text-sm text-gray-500">0800-CHOP-NOW</p>
+            </div>
+          </a>
+          <a href="mailto:support@chopnow.ng" class="bg-white rounded-2xl p-5 shadow-sm card-hover flex items-center gap-4">
+            <div class="w-12 h-12 bg-brand-yellow/20 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-yellow-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+            </div>
+            <div>
+              <p class="font-semibold text-gray-900">Email</p>
+              <p class="text-sm text-gray-500">support@chopnow.ng</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- FAQ -->
+        <section class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <h2 class="font-bold text-gray-900 px-6 pt-6 pb-2">Frequently Asked Questions</h2>
+          <div class="divide-y divide-gray-50" id="faq-list">
+            <details class="group px-6 py-4">
+              <summary class="font-medium text-gray-800 cursor-pointer list-none flex items-center justify-between">
+                Which cities does ChopNow deliver to?
+                <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+              </summary>
+              <p class="text-sm text-gray-500 mt-3 leading-relaxed">We currently deliver across Lagos (Victoria Island, Lekki, Ikeja, Yaba, Surulere), Abuja (Wuse, Maitama, Garki), and Port Harcourt. We're expanding to Ibadan and Enugu soon.</p>
+            </details>
+            <details class="group px-6 py-4">
+              <summary class="font-medium text-gray-800 cursor-pointer list-none flex items-center justify-between">
+                How long does delivery take?
+                <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+              </summary>
+              <p class="text-sm text-gray-500 mt-3 leading-relaxed">Most orders arrive within 30–45 minutes depending on your location and restaurant prep time. You'll receive real-time tracking once your rider picks up the order.</p>
+            </details>
+            <details class="group px-6 py-4">
+              <summary class="font-medium text-gray-800 cursor-pointer list-none flex items-center justify-between">
+                What payment methods do you accept?
+                <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+              </summary>
+              <p class="text-sm text-gray-500 mt-3 leading-relaxed">We accept debit/credit cards (Visa, Mastercard, Verve), bank transfers via USSD, and pay-on-delivery with cash or POS.</p>
+            </details>
+            <details class="group px-6 py-4">
+              <summary class="font-medium text-gray-800 cursor-pointer list-none flex items-center justify-between">
+                Can I cancel or modify my order?
+                <svg class="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+              </summary>
+              <p class="text-sm text-gray-500 mt-3 leading-relaxed">You can cancel within 5 minutes of placing your order for a full refund. After that, contact our support team at 0800-CHOP-NOW and we'll do our best to help.</p>
+            </details>
+          </div>
+        </section>
+
+        <!-- Contact form -->
+        <section class="bg-white rounded-2xl p-6 shadow-sm">
+          <h2 class="font-bold text-gray-900 mb-4">Send us a message</h2>
+          <form id="contact-form" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">Subject</label>
+              <select id="subject" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm bg-white focus:border-brand-green focus:ring-2 focus:ring-brand-green/20">
+                <option>Order issue</option>
+                <option>Delivery problem</option>
+                <option>Payment question</option>
+                <option>Restaurant feedback</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-1.5">Message</label>
+              <textarea id="message" rows="4" required placeholder="Tell us how we can help..." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-brand-green hover:bg-brand-green-dark text-white font-semibold py-3.5 rounded-xl transition-all">Send Message</button>
+          </form>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div id="mobile-nav-container"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/routes.js"></script>
+  <script src="../js/components.js"></script>
+  <script>
+    document.getElementById('sidebar-container').innerHTML = renderSidebar('help');
+    document.getElementById('mobile-nav-container').innerHTML = renderMobileNav('profile');
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('message').value = '';
+      showToast('Message sent! We will reply within 24 hours.');
+    });
+  </script>
+</body>
+</html>

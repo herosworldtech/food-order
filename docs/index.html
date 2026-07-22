@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChopNow — Order Nigerian Food Online</title>
+  <meta name="description" content="Order authentic Nigerian dishes — jollof, suya, soups & more. Delivered across Lagos.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:{green:'#22C55E','green-dark':'#16A34A','green-light':'#DCFCE7',yellow:'#FBBF24','yellow-dark':'#D97706'}},fontFamily:{sans:['Inter','system-ui','sans-serif']},animation:{'slide-in':'slideIn 0.3s ease-out'},keyframes:{slideIn:{'0%':{transform:'translateX(100%)',opacity:'0'},'100%':{transform:'translateX(0)',opacity:'1'}}}}}}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2322C55E' rx='20' width='100' height='100'/><text y='70' x='50' text-anchor='middle' font-size='60' fill='white'>C</text></svg>">
+</head>
+<body class="min-h-screen bg-[#F8F9FA]">
+  <div class="flex min-h-screen page-enter">
+    <div id="sidebar-container"></div>
+
+    <main class="flex-1 flex flex-col min-w-0">
+      <!-- Header -->
+      <header class="sticky top-0 z-40 bg-[#F8F9FA]/95 backdrop-blur-sm px-4 sm:px-6 lg:px-8 pt-5 pb-4">
+        <div class="flex items-center gap-4 max-w-4xl">
+          <button type="button" id="mobile-menu-btn" class="lg:hidden w-10 h-10 flex items-center justify-center text-gray-700 hover:bg-white rounded-xl">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/>
+            </svg>
+          </button>
+          <h1 class="text-xl sm:text-2xl font-bold text-gray-900 shrink-0">Order something</h1>
+          <div class="flex-1 max-w-md ml-auto">
+            <div class="relative">
+              <input type="search" id="search-input" placeholder="Search jollof, suya, soup..."
+                class="search-input w-full bg-white border border-gray-100 rounded-2xl py-3 pl-5 pr-12 text-sm shadow-sm focus:border-brand-green focus:ring-2 focus:ring-brand-green/20 transition-all">
+              <button type="button" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 bg-brand-yellow/20 rounded-xl flex items-center justify-center">
+                <svg class="w-4 h-4 text-brand-yellow-dark" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Categories -->
+      <section class="px-4 sm:px-6 lg:px-8 pb-2">
+        <div id="categories" class="category-scroll flex gap-3 overflow-x-auto pb-3 -mx-1 px-1"></div>
+      </section>
+
+      <!-- Popular Dishes -->
+      <section class="px-4 sm:px-6 lg:px-8 pb-8 flex-1">
+        <div class="flex items-center justify-between mb-5">
+          <h2 class="text-lg font-bold text-gray-900">Popular dishes</h2>
+          <a href="menu/" class="text-sm font-medium text-brand-green hover:text-brand-green-dark transition-colors">View all →</a>
+        </div>
+        <div id="dishes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-x-6 gap-y-8 max-w-4xl"></div>
+        <div id="no-results" class="hidden text-center py-16 text-gray-400">
+          <p class="text-lg font-medium">No dishes found</p>
+          <p class="text-sm mt-1">Try a different search or category</p>
+        </div>
+      </section>
+    </main>
+
+    <div id="order-panel-container"></div>
+  </div>
+
+  <div id="mobile-nav-container"></div>
+  <div id="cart-drawer-container"></div>
+
+  <!-- Mobile slide menu -->
+  <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/40 z-[80] hidden opacity-0 transition-opacity lg:hidden"></div>
+  <div id="mobile-menu" class="fixed top-0 left-0 bottom-0 w-72 bg-white z-[90] transform -translate-x-full transition-transform duration-300 lg:hidden shadow-2xl">
+    <div class="p-6">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="w-10 h-10 bg-brand-green rounded-xl flex items-center justify-center">
+          <span class="text-white font-bold text-lg">C</span>
+        </div>
+        <div>
+          <p class="font-bold text-gray-900">ChopNow</p>
+          <p class="text-xs text-gray-500">Nigerian food, delivered</p>
+        </div>
+      </div>
+      <nav class="space-y-1">
+        <a href="./" class="flex items-center gap-3 px-4 py-3 rounded-xl bg-brand-green/10 text-brand-green font-medium">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75"/></svg>
+          Home
+        </a>
+        <a href="menu/" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          Full Menu
+        </a>
+        <a href="favorites/" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+          Favourites
+        </a>
+        <a href="orders/" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+          My Orders
+        </a>
+        <a href="profile/" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/></svg>
+          Profile
+        </a>
+        <a href="help/" class="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-600 hover:bg-gray-50">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/></svg>
+          Help
+        </a>
+      </nav>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/routes.js"></script>
+  <script src="js/components.js"></script>
+  <script>
+    document.getElementById('sidebar-container').innerHTML = renderSidebar('home');
+    document.getElementById('order-panel-container').innerHTML = renderOrderPanel();
+    document.getElementById('mobile-nav-container').innerHTML = renderMobileNav('home');
+    document.getElementById('cart-drawer-container').innerHTML = renderCartDrawer();
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    function renderCategories() {
+      document.getElementById('categories').innerHTML = CATEGORIES.map(c => renderCategoryPill(c, activeCategory)).join('');
+    }
+
+    function renderDishes() {
+      let dishes = getDishesByCategory(activeCategory);
+      if (searchQuery) {
+        const q = searchQuery.toLowerCase();
+        dishes = dishes.filter(d =>
+          d.name.toLowerCase().includes(q) ||
+          d.restaurant.toLowerCase().includes(q) ||
+          d.type.toLowerCase().includes(q)
+        );
+      }
+      const grid = document.getElementById('dishes-grid');
+      const noResults = document.getElementById('no-results');
+      if (dishes.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+      } else {
+        noResults.classList.add('hidden');
+        grid.innerHTML = dishes.slice(0, 6).map(renderDishCard).join('');
+      }
+    }
+
+    renderCategories();
+    renderDishes();
+    initCartUI();
+
+    document.getElementById('categories').addEventListener('click', (e) => {
+      const pill = e.target.closest('.category-pill');
+      if (!pill) return;
+      activeCategory = pill.dataset.category;
+      renderCategories();
+      renderDishes();
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim();
+      renderDishes();
+    });
+
+    if (!localStorage.getItem('chopnow_images_v3')) {
+      const user = User.get();
+      if (user) {
+        user.avatar = DEFAULT_AVATAR;
+        User.save(user);
+      }
+      localStorage.setItem('chopnow_images_v3', '1');
+    }
+
+    // Refresh cart & demo data after image overhaul
+    if (!localStorage.getItem('chopnow_images_v2')) {
+      Cart.clear();
+      localStorage.removeItem('chopnow_demo_seeded');
+      localStorage.removeItem('chopnow_favorites');
+      localStorage.setItem('chopnow_images_v2', '1');
+    }
+
+    // Seed demo cart once for showcase (matches design sample)
+    if (!localStorage.getItem('chopnow_demo_seeded') && Cart.getItems().length === 0) {
+      Cart.add('jollof-chicken', 1);
+      Cart.add('suya-beef', 1);
+      Cart.add('pounded-yam-egusi', 1);
+      Cart.add('pepper-soup-goat', 1);
+      localStorage.setItem('chopnow_demo_seeded', '1');
+    }
+
+    // Default user if not logged in
+    if (!User.get()) {
+      User.save({
+        name: 'Adaeze Okonkwo',
+        email: 'adaeze.okonkwo@gmail.com',
+        phone: '+234 803 456 7890',
+        avatar: 'images/default-avatar.svg',
+        address: '14 Adeola Odeku Street, Victoria Island, Lagos',
+      });
+    }
+
+    // Mobile menu
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const menuOverlay = document.getElementById('mobile-menu-overlay');
+    const menuPanel = document.getElementById('mobile-menu');
+
+    function openMenu() {
+      menuOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        menuOverlay.classList.remove('opacity-0');
+        menuPanel.classList.remove('-translate-x-full');
+      });
+    }
+    function closeMenu() {
+      menuOverlay.classList.add('opacity-0');
+      menuPanel.classList.add('-translate-x-full');
+      setTimeout(() => menuOverlay.classList.add('hidden'), 300);
+    }
+    menuBtn?.addEventListener('click', openMenu);
+    menuOverlay?.addEventListener('click', closeMenu);
+  </script>
+</body>
+</html>
